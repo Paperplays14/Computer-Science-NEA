@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
     public MenuItem initialMenu;
     public MenuItem[] allMenuItems;
 
+    public string gameSceneName;
     public void Awake()
     {
         OpenMenu(initialMenu);
@@ -18,5 +20,14 @@ public class MenuManager : MonoBehaviour
         }
 
         _menuToOpen.gameObject.SetActive(true);
+    }
+
+    public void LoadGameScene()
+    {
+        SceneManager.LoadScene(gameSceneName);
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
